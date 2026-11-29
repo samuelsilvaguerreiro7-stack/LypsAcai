@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Cardápio | Lyps — Açaí que pinta seus lábios</title>
+        <link rel="stylesheet" href="css/estilo.css">
+        <script type="module" src="js/cardapio.js"></script>
+    </head>
+    <body>
+        <header>
+            <div class="cabecalho">
+                <div class="identidade">
+                    <img class="logo" src="imagens/logo.png" alt="Lyps — Açaí que pinta seus lábios">
+                </div>
+                <nav>
+                    <a id="menu-0" href="index.html" class="botao">Início</a>
+                    <a id="menu-1" href="cardapio.html" class="botao">Cardápio</a>
+                    <a id="menu-2" href="carrinho.html" class="botao">Carrinho</a>
+                    <a id="menu-3" href="perfil.html" class="botao">Perfil / Entrar</a>
+                    <a id="menu-4" href="pedidos.html" class="botao">Pedidos</a>
+                </nav>
+            </div>
+        </header>
+        <main>
+            <h1>Copos de açaí</h1>
+            <p id="mensagem" class="mensagem"></p>
+            <div class="produtos">
+                <article class="produto">
+                    <img src="imagens/copo-monte.png" alt="Copo de açaí e ingredientes para montar sua combinação">
+                    <div class="informacoes">
+                        <h2>Monte seu açaí</h2>
+                        <p class="tamanho">500 ml</p>
+                        <p class="descricao">Escolha seus ingredientes. Até 4 adicionais grátis; extras por R$ 2,00 cada.</p>
+                        <p class="preco">A partir de R$ 22,00</p>
+                        <a href="montar.html" class="botao">Adicionar</a>
+                    </div>
+                </article>
+                <article class="produto">
+                    <img src="imagens/copo-classico.png" alt="Copo Clássico da Lyps Açaí">
+                    <div class="informacoes">
+                        <h2>Clássico</h2>
+                        <p class="tamanho">300 ml</p>
+                        <p class="descricao">Açaí, banana e granola.</p>
+                        <p class="preco">R$ 14,00</p>
+                        <button id="adicionar-0" type="button">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+                <article class="produto">
+                    <img src="imagens/copo-beijo-roxo.png" alt="Copo Beijo Roxo da Lyps Açaí">
+                    <div class="informacoes">
+                        <h2>Beijo Roxo</h2>
+                        <p class="tamanho">500 ml</p>
+                        <p class="descricao">Açaí, morango, leite em pó e leite condensado.</p>
+                        <p class="preco">R$ 22,00</p>
+                        <button id="adicionar-1" type="button">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+                <article class="produto">
+                    <img src="imagens/copo-choco-lyps.png" alt="Copo Choco Lyps da Lyps Açaí">
+                    <div class="informacoes">
+                        <h2>Choco Lyps</h2>
+                        <p class="tamanho">500 ml</p>
+                        <p class="descricao">Açaí, creme de avelã, leite em pó e paçoca.</p>
+                        <p class="preco">R$ 25,00</p>
+                        <button id="adicionar-2" type="button">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+            </div>
+            <p class="caminho">
+                <a href="carrinho.html" class="botao">Ver meu carrinho</a>
+            </p>
+        </main>
+        <footer>
+            <strong>Lyps Açaí</strong>
+            <p>Açaí que pinta seus lábios</p>
+            <p>Projeto acadêmico · Pedidos apenas para teste</p>
+        </footer>
+    </body>
+</html>

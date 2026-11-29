@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Perfil | Lyps — Açaí que pinta seus lábios</title>
+        <link rel="stylesheet" href="css/estilo.css">
+        <script type="module" src="js/perfil.js"></script>
+    </head>
+    <body>
+        <header>
+            <div class="cabecalho">
+                <div class="identidade">
+                    <img class="logo" src="imagens/logo.png" alt="Lyps — Açaí que pinta seus lábios">
+                </div>
+                <nav>
+                    <a id="menu-0" href="index.html" class="botao">Início</a>
+                    <a id="menu-1" href="cardapio.html" class="botao">Cardápio</a>
+                    <a id="menu-2" href="carrinho.html" class="botao">Carrinho</a>
+                    <a id="menu-3" href="perfil.html" class="botao">Perfil / Entrar</a>
+                    <a id="menu-4" href="pedidos.html" class="botao">Pedidos</a>
+                </nav>
+            </div>
+        </header>
+        <main>
+            <h1>Meu perfil</h1>
+            <p id="mensagem-perfil" class="mensagem"></p>
+            <div id="area-acesso">
+                <p class="introducao">Entre ou crie um perfil para concluir seu pedido.</p>
+                <div class="pedido">
+                    <form id="acesso" novalidate>
+                        <button type="button" class="secundario" id="modo-entrar">Entrar</button>
+                        <button type="button" class="secundario" id="modo-criar">Criar perfil</button>
+                        <h2 class="titulo-acesso" id="titulo-acesso">Entre no seu perfil</h2>
+                        <div id="area-nome">
+                            <label for="perfil-nome-acesso">Seu nome</label>
+                            <input type="text" id="perfil-nome-acesso" name="nome">
+                        </div>
+                        <label for="perfil-email-acesso">E-mail</label>
+                        <input type="email" id="perfil-email-acesso" name="email" required>
+                        <label for="perfil-senha">Senha de teste</label>
+                        <input type="password" id="perfil-senha" name="senha" required>
+                        <p class="aviso">Use <strong>lyps2026</strong>. Não use uma senha pessoal.</p>
+                        <p id="aviso-senha" class="erro"></p>
+                        <button type="submit" id="enviar-acesso">Entrar</button>
+                    </form>
+                    <aside class="resumo">
+                        <p class="chamada">ACESSO DE TESTE</p>
+                        <h2>Um perfil para seu pedido</h2>
+                        <p>O pedido só pode ser concluído com um perfil conectado.</p>
+                        <p>Use seu e-mail cadastrado e a senha de demonstração lyps2026. Ela é igual para todos os perfis e não protege contas reais. Nenhum código é enviado por e-mail.</p>
+                        <p class="aviso">Use dados fictícios para testar. O perfil fica salvo neste navegador; o acesso termina ao sair ou fechar a aba.</p>
+                        <a class="secundario botao" href="carrinho.html">Voltar ao carrinho</a>
+                    </aside>
+                </div>
+            </div>
+            <div id="area-conectado">
+                <div class="pedido">
+                    <section>
+                        <div class="painel">
+                            <p class="chamada">PERFIL CONECTADO · SIMULAÇÃO</p>
+                            <h2 id="perfil-nome"></h2>
+                            <p id="perfil-email"></p>
+                            <button type="button" class="secundario" id="sair-perfil">Sair do perfil</button>
+                        </div>
+                        <form id="pedido-perfil" novalidate>
+                            <h2>Como quer receber?</h2>
+                            <p>Seu pedido será identificado pelo nome do perfil acima.</p>
+                            <label for="forma">Retirada ou entrega</label>
+                            <select id="forma" name="forma">
+                                <option value="retirada">Retirada</option>
+                                <option value="entrega">Entrega</option>
+                            </select>
+                            <div id="area-endereco">
+                                <label for="endereco">Endereço de entrega</label>
+                                <input type="text" id="endereco" name="endereco">
+                            </div>
+                            <button type="submit">Concluir pedido de teste</button>
+                            <p id="confirmacao"></p>
+                        </form>
+                    </section>
+                    <aside>
+                        <div class="resumo">
+                            <p class="chamada">RESUMO DO PEDIDO</p>
+                            <h2>Total</h2>
+                            <p>Copos e adicionais</p>
+                            <p id="total" class="preco"></p>
+                            <p>Sem frete ou desconto.</p>
+                            <a class="secundario botao" href="carrinho.html">Revisar carrinho</a>
+                            <a class="secundario botao" href="cardapio.html">Ver cardápio</a>
+                        </div>
+                        <p class="aviso">Acesso simulado com senha de teste, sem confirmação de identidade. Nenhum pedido será enviado à loja.</p>
+                    </aside>
+                </div>
+            </div>
+            <p id="acesso-pedidos">
+                <a class="botao" href="pedidos.html">Ver meus pedidos</a>
+            </p>
+        </main>
+        <footer>
+            <strong>Lyps Açaí</strong>
+            <p>Açaí que pinta seus lábios</p>
+            <p>Projeto acadêmico · Pedidos apenas para teste</p>
+        </footer>
+    </body>
+</html>
