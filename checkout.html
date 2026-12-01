@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Checkout | Lyps — Açaí que pinta seus lábios</title>
+        <link rel="stylesheet" href="css/estilo.css">
+        <script type="module" src="js/checkout.js"></script>
+    </head>
+    <body>
+        <header>
+            <div class="cabecalho">
+                <div class="identidade">
+                    <img class="logo" src="imagens/logo.png" alt="Lyps — Açaí que pinta seus lábios">
+                </div>
+                <nav>
+                    <a id="menu-0" href="index.html" class="botao">Início</a>
+                    <a id="menu-1" href="cardapio.html" class="botao">Cardápio</a>
+                    <a id="menu-2" href="carrinho.html" class="botao ativo">Carrinho</a>
+                    <a id="menu-3" href="perfil.html" class="botao">Perfil / Entrar</a>
+                    <a id="menu-4" href="pedidos.html" class="botao">Pedidos</a>
+                </nav>
+            </div>
+        </header>
+        <main>
+            <h1>Finalizar pedido</h1>
+            <p id="mensagem-checkout" class="mensagem"></p>
+            <div class="pedido">
+                <section>
+                    <div class="painel">
+                        <p class="chamada">PERFIL CONECTADO · SIMULAÇÃO</p>
+                        <h2 id="checkout-nome"></h2>
+                        <p id="checkout-email"></p>
+                        <a class="secundario botao" href="perfil.html">Trocar de perfil</a>
+                    </div>
+                    <div class="formulario" id="pedido-checkout">
+                        <h2>Como quer receber?</h2>
+                        <p>Seu pedido será identificado pelo nome do perfil acima.</p>
+                        <button type="button" class="secundario" id="escolher-retirada">Retirada</button>
+                        <button type="button" class="secundario" id="escolher-entrega">Entrega</button>
+                        <p id="forma-escolhida"></p>
+                        <label for="endereco">Endereço de entrega (só para entrega)</label>
+                        <input type="text" id="endereco" name="endereco">
+                        <button type="button" id="concluir-pedido">Concluir pedido de teste</button>
+                        <p id="confirmacao"></p>
+                    </div>
+                </section>
+                <section>
+                    <div class="resumo">
+                        <p class="chamada">RESUMO DO PEDIDO</p>
+                        <h2>Total</h2>
+                        <p>Copos e adicionais</p>
+                        <p id="total" class="preco"></p>
+                        <p>Sem frete ou desconto.</p>
+                        <a class="secundario botao" href="carrinho.html">Revisar carrinho</a>
+                        <a class="secundario botao" href="pedidos.html">Ver meus pedidos</a>
+                    </div>
+                    <p class="aviso">Acesso simulado com senha de teste, sem confirmação de identidade. Nenhum pedido será enviado à loja.</p>
+                </section>
+            </div>
+        </main>
+        <footer>
+            <strong>Lyps Açaí</strong>
+            <p>Açaí que pinta seus lábios</p>
+            <p>Projeto acadêmico · Pedidos apenas para teste</p>
+        </footer>
+    </body>
+</html>

@@ -18,7 +18,7 @@ function iniciarPedidos() {
             const pedido = pedidos[i];
             if (pedido.email === perfil.email) {
                 encontrados++;
-                const bloco = document.createElement("article");
+                const bloco = document.createElement("section");
                 const codigo = document.createElement("h2");
                 codigo.textContent = "Pedido LYPS-" + pedido.numero;
                 bloco.appendChild(codigo);
@@ -56,5 +56,5 @@ function iniciarPedidos() {
     }
 }
 
-iniciarCabecalho(4);
+iniciarCabecalho();
 iniciarPedidos();

@@ -17,5 +17,5 @@ function iniciarCardapio() {
     }
 }
 
-iniciarCabecalho(1);
+iniciarCabecalho();
 iniciarCardapio();
