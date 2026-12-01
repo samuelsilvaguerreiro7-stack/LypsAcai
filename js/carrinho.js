@@ -27,7 +27,6 @@ function iniciarCarrinho() {
                 itens.splice(indice, 1);
             }
             salvarCarrinho(itens);
-            atualizarContagem();
             exibirCarrinho();
         } catch (erro) {
             mensagem.textContent = erro;

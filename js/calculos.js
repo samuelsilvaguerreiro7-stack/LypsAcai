@@ -19,7 +19,7 @@ function contarAdicionais(escolhas) {
 function calcularExtras(escolhas) {
     const quantidade = contarAdicionais(escolhas);
     if (quantidade > limiteGratis) {
-        return (quantidade - limiteGratis) * precoExtra;
+        return quantidade * precoExtra;
     }
     return 0;
 }

@@ -171,16 +171,9 @@ function iniciarPedidoPerfil() {
                 }
                 recebimento = "Entrega para " + perfil.nome + ". Endereço: " + endereco.value.trim() + ".";
             }
-            const codigo = registrarPedido(perfil, itens, forma.value, recebimento);
-            let aviso = "Pedido de teste realizado com sucesso! Código: " + codigo + ".";
-            try {
-                limparCarrinho();
-            } catch (erro) {
-                aviso += " O pedido foi salvo, mas não foi possível limpar o carrinho. Não envie os mesmos itens novamente.";
-            }
-            atualizarContagem();
-            mensagem.textContent = aviso;
-            document.querySelector("#confirmacao").textContent = "Consulte o código e os detalhes na aba Pedidos.";
+            // TODO: salvar o pedido com registrarPedido e gerar o código LYPS
+            // TODO: limpar o carrinho depois de concluir
+            mensagem.textContent = "Conclusão do pedido em desenvolvimento.";
         } catch (erro) {
             mostrarErroPerfil(erro);
         } finally {

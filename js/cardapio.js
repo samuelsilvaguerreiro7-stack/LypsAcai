@@ -4,7 +4,7 @@ import { iniciarCabecalho, atualizarContagem } from "./comum.js";
 
 function iniciarCardapio() {
     const mensagem = document.querySelector("#mensagem");
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 2; i++) {
         document.querySelector("#adicionar-" + i).addEventListener("click", function() {
             try {
                 adicionarItem(i, []);
