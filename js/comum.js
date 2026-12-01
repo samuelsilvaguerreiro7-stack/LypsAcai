@@ -1,16 +1,7 @@
-import { lerCarrinho, perfilAtivo } from "./armazenamento.js";
+// comum.js — menu usado em todas as páginas (EM ANDAMENTO)
+import { lerCarrinho } from "./armazenamento.js";
 
-function atualizarMenuPerfil() {
-    try {
-        if (perfilAtivo() === null) {
-            document.querySelector("#menu-3").textContent = "Perfil / Entrar";
-        } else {
-            document.querySelector("#menu-3").textContent = "Meu perfil";
-        }
-    } catch (erro) {
-        document.querySelector("#menu-3").textContent = "Perfil / Entrar";
-    }
-}
+// Escreve "Carrinho (n)" no menu, somando as quantidades de todos os itens.
 function atualizarContagem() {
     try {
         const itens = lerCarrinho();
@@ -22,9 +13,13 @@ function atualizarContagem() {
     }
 }
 
+// TODO (pendência 5): atualizarMenuPerfil()
+// Quando existir perfilAtivo() no armazenamento.js, trocar o texto de #menu-3
+// para "Meu perfil" se alguém estiver conectado, ou "Perfil / Entrar" se não.
+
+// Chamada no começo de cada página.
 function iniciarCabecalho() {
     atualizarContagem();
-    atualizarMenuPerfil();
 }
 
-export { atualizarContagem, atualizarMenuPerfil, iniciarCabecalho };
+export { atualizarContagem, iniciarCabecalho };

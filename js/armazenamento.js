@@ -1,8 +1,13 @@
-import { produtos, adicionais, descreverAdicionais } from "./dados.js";
-import { calcularTotal } from "./calculos.js";
+// armazenamento.js — guardar e ler dados no navegador (EM ANDAMENTO)
+// Pronto: carrinho (ler, salvar, limpar, adicionar item).
+// Falta: perfis e pedidos (veja o TODO no fim do arquivo).
 
+import { produtos, adicionais } from "./dados.js";
+
+// Nome usado para guardar o carrinho no localStorage.
 const chave = "lyps-previa-revisada";
 
+// Chaves que serão usadas pelos perfis e pedidos (ainda não usadas).
 const chavePerfis = "lyps-perfis";
 
 const chaveSessao = "lyps-perfil-ativo-senha-teste";
@@ -11,6 +16,7 @@ const senhaDeTeste = "lyps2026";
 
 const chavePedidos = "lyps-pedidos";
 
+// Lê o carrinho e confere se cada item é válido. Se algo estiver errado, lança um erro.
 function lerCarrinho() {
     try {
         const texto = localStorage.getItem(chave);
@@ -18,6 +24,7 @@ function lerCarrinho() {
             return [];
         }
         let itens = JSON.parse(texto);
+        // Carrinho no formato antigo da prévia: [quantidade0, quantidade1, quantidade2].
         if (itens.length === 3 && itens[0] === itens[0] * 1) {
             const antigos = itens;
             itens = [];
@@ -68,6 +75,7 @@ function limparCarrinho() {
     }
 }
 
+// Se já existe um item igual (mesmo produto e mesmos adicionais), soma 1; senão, cria o item.
 function adicionarItem(produto, escolhas) {
     const itens = lerCarrinho();
     let encontrado = false;
@@ -83,120 +91,22 @@ function adicionarItem(produto, escolhas) {
     salvarCarrinho(itens);
 }
 
-function lerPerfis() {
-    try {
-        const texto = localStorage.getItem(chavePerfis);
-        let perfis = [];
-        if (texto !== null) {
-            perfis = JSON.parse(texto);
-        } else {
-            const antigo = localStorage.getItem("lyps-cadastro");
-            if (antigo !== null) {
-                perfis.push(JSON.parse(antigo));
-            }
-        }
-        perfis.forEach(function(perfil) {
-            if (perfil.nome.trim().length < 3 || perfil.email.trim() === "") {
-                throw "Perfil inválido.";
-            }
-        });
-        return perfis;
-    } catch (erro) {
-        throw "Não foi possível ler os perfis salvos neste navegador.";
-    }
-}
+// TODO (pendência 3): perfis
+// - lerPerfis(): ler a lista de perfis de chavePerfis com JSON.parse (lista vazia se não houver nada).
+// - procurarPerfil(perfis, email): devolver o perfil com aquele e-mail, ou null.
+// - perfilAtivo(): ler o e-mail guardado em sessionStorage (chaveSessao) e devolver o perfil, ou null.
 
-function procurarPerfil(perfis, email) {
-    for (let i = 0; i < perfis.length; i++) {
-        if (perfis[i].email === email) {
-            return perfis[i];
-        }
-    }
-    return null;
-}
-
-function perfilAtivo() {
-    try {
-        const email = sessionStorage.getItem(chaveSessao);
-        if (email === null) {
-            return null;
-        }
-        return procurarPerfil(lerPerfis(), email);
-    } catch (erro) {
-        throw "Não foi possível verificar o perfil conectado. Tente entrar novamente.";
-    }
-}
-
-function lerPedidos() {
-    try {
-        const texto = localStorage.getItem(chavePedidos);
-        if (texto === null) {
-            return [];
-        }
-        const pedidos = JSON.parse(texto);
-        pedidos.forEach(function(pedido, indice) {
-            if (pedido.numero !== indice + 1 || pedido.email.trim() === "" || pedido.nome.trim() === "" || pedido.recebimento.trim() === "" || pedido.total !== pedido.total * 1 || pedido.total <= 0) {
-                throw "Pedido inválido.";
-            }
-            if (pedido.forma !== "retirada" && pedido.forma !== "entrega") {
-                throw "Forma de recebimento inválida.";
-            }
-            if (pedido.itens.length === 0) {
-                throw "Pedido sem itens.";
-            }
-            pedido.itens.forEach(function(item) {
-                if (item.trim() === "") {
-                    throw "Item inválido.";
-                }
-            });
-        });
-        return pedidos;
-    } catch (erro) {
-        throw "Não foi possível ler os pedidos salvos neste navegador.";
-    }
-}
-
-function registrarPedido(perfil, itens, forma, recebimento) {
-    const pedidos = lerPedidos();
-    const resumo = [];
-    for (let i = 0; i < itens.length; i++) {
-        let texto = itens[i].quantidade + " × " + produtos[itens[i].produto];
-        if (itens[i].produto === 3) {
-            texto += ". " + descreverAdicionais(itens[i].adicionais);
-        }
-        resumo.push(texto);
-    }
-    const pedido = {
-        numero: pedidos.length + 1,
-        email: perfil.email,
-        nome: perfil.nome,
-        forma: forma,
-        recebimento: recebimento,
-        itens: resumo,
-        total: calcularTotal(itens)
-    };
-    pedidos.push(pedido);
-    try {
-        localStorage.setItem(chavePedidos, JSON.stringify(pedidos));
-    } catch (erro) {
-        throw "Não foi possível salvar o pedido. O carrinho foi mantido.";
-    }
-    return "LYPS-" + pedido.numero;
-}
+// TODO (pendência 4): pedidos
+// - lerPedidos(): ler a lista de pedidos de chavePedidos.
+// - registrarPedido(perfil, itens, forma, recebimento): montar o pedido com código "LYPS-" + número,
+//   o total (calcularTotal de calculos.js), salvar a lista e devolver o código.
 
 export {
-    chave,
-    chavePerfis,
     chaveSessao,
+    chavePerfis,
     senhaDeTeste,
-    chavePedidos,
     lerCarrinho,
     salvarCarrinho,
     limparCarrinho,
-    adicionarItem,
-    lerPerfis,
-    procurarPerfil,
-    perfilAtivo,
-    lerPedidos,
-    registrarPedido
+    adicionarItem
 };
