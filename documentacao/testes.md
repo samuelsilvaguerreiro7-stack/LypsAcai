@@ -24,7 +24,7 @@ Os módulos foram executados em testes de lógica com Node e objetos simulando o
 
 ## Testar no navegador
 
-1. Execute o projeto conforme o README e percorra as seis páginas.
+1. Execute o projeto conforme o README e percorra as sete páginas.
 2. Repita os cenários da tabela e confirme a aparência das mensagens e pop-ups.
 3. Atualize a página do carrinho e confira se os itens permanecem.
 4. Teste criar perfil sem nome e com e-mail inválido.

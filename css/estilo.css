@@ -282,7 +282,7 @@ button, .botao {
     margin: 6px 6px 0 0;
     padding: 10px 14px;
 }
-form {
+.formulario {
     background-color: #ffffff;
     padding: 24px;
     border: 1px solid #e3d6dc;
@@ -294,7 +294,7 @@ label {
     font-weight: bold;
     margin: 20px 0 8px;
 }
-input, select {
+input {
     display: block;
     width: 92%;
     padding: 12px 3%;
@@ -305,10 +305,7 @@ input, select {
     color: #382637;
     margin: 0 0 8px;
 }
-select {
-    width: 98%;
-}
-form button {
+.formulario button {
     margin: 22px 8px 0 0;
 }
 .erro {
@@ -397,10 +394,10 @@ footer p {
 .titulo-acesso {
     margin: 28px 0 12px;
 }
-#pedido-perfil {
+#pedido-checkout {
     margin: 20px 0 0;
 }
-#lista-pedidos article {
+#lista-pedidos section {
     background-color: #ffffff;
     padding: 24px;
     border: 1px solid #e3d6dc;
@@ -414,9 +411,9 @@ footer p {
 nav a {
     display: block;
 }
-#area-conectado, #area-nome, #area-endereco, #acesso-pedidos {
-    display: none;
-}
 .produto .botao, .resumo .botao {
     width: auto;
+}
+nav .ativo {
+    background-color: #f1e4ef;
 }

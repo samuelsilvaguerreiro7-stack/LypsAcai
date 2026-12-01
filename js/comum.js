@@ -22,8 +22,7 @@ function atualizarContagem() {
     }
 }
 
-function iniciarCabecalho(pagina) {
-    document.querySelector("#menu-" + pagina).style.backgroundColor = "#f1e4ef";
+function iniciarCabecalho() {
     atualizarContagem();
     atualizarMenuPerfil();
 }

@@ -10,7 +10,8 @@ Projeto acadêmico da disciplina Prática de Programação. Site feito com HTML,
 | `cardapio.html` | `js/cardapio.js` | Produtos e botões de adicionar |
 | `montar.html` | `js/montar.js` | Copo de 500 ml e seleção de adicionais |
 | `carrinho.html` | `js/carrinho.js` | Quantidades, remoção e total |
-| `perfil.html` | `js/perfil.js` | Criar perfil, entrar, sair e concluir pedido |
+| `perfil.html` | `js/perfil.js` | Criar perfil, entrar e sair |
+| `checkout.html` | `js/checkout.js` | Retirada ou entrega e conclusão do pedido |
 | `pedidos.html` | `js/pedidos.js` | Histórico e código de retirada |
 
 O arquivo `css/estilo.css` é compartilhado pelas páginas. A pasta `imagens/` contém os cinco arquivos PNG usados no site: logo, copo para montagem, Clássico, Beijo Roxo e Choco Lyps. As imagens foram extraídas da prévia existente, sem redesenhar os produtos.
@@ -47,7 +48,7 @@ Crie um perfil com nome fictício, um e-mail como `aluno@example.com` e a senha 
 
 O copo para montagem custa R$ 22,00. Até quatro adicionais são grátis; do quinto em diante, cada adicional custa R$ 2,00. São oito opções, com uma porção de cada. Não há frete nem desconto.
 
-No carrinho, clique em Finalizar pedido para abrir o perfil. Escolha retirada ou entrega e conclua. O código aparecerá na confirmação. Use o link Ver meus pedidos ou a aba Pedidos para consultar os detalhes. Na retirada, apresente o código, como LYPS-1.
+Entre no perfil e, no carrinho, clique em Finalizar pedido para abrir o checkout. Escolha retirada ou entrega e conclua. O código aparecerá na confirmação. Use o link Ver meus pedidos ou a aba Pedidos para consultar os detalhes. Na retirada, apresente o código, como LYPS-1.
 
 Os códigos são sequenciais apenas neste navegador. O status Recebido — simulação não é atualizado pela loja. Os dados não são compartilhados entre computadores. Ao mudar de endereço, porta ou navegador, os dados antigos podem não aparecer. Limpar os dados do navegador também remove o histórico.
 

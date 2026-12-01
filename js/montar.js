@@ -17,11 +17,9 @@ function iniciarMontagem() {
         for (let i = 0; i < adicionais.length; i++) {
             const botao = document.querySelector("#extra-" + i);
             if (escolhas[i] === 1) {
-                botao.textContent = adicionais[i] + " — Remover";
-                botao.style.backgroundColor = "#65074f";
+                botao.textContent = "✓ " + adicionais[i] + " — Remover";
             } else {
                 botao.textContent = adicionais[i] + " — Adicionar";
-                botao.style.backgroundColor = "#695966";
             }
         }
     }
@@ -51,5 +49,5 @@ function iniciarMontagem() {
     atualizarMontagem();
 }
 
-iniciarCabecalho(1);
+iniciarCabecalho();
 iniciarMontagem();

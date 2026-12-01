@@ -66,5 +66,5 @@ function iniciarCarrinho() {
     exibirCarrinho();
 }
 
-iniciarCabecalho(2);
+iniciarCabecalho();
 iniciarCarrinho();
