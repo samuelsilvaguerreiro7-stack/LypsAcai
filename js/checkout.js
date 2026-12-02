@@ -63,7 +63,7 @@ function concluirPedido() {
             }
             recebimento = "Entrega para " + perfil.nome + ". Endereço: " + endereco.value.trim() + ".";
         }
-        // TODO: salvar o pedido com registrarPedido e gerar o código LYPS
+        // TODO: salvar o pedido com registrarPedido e gerar o código de 4 números
         // TODO: limpar o carrinho depois de concluir
         mensagem.textContent = "Conclusão do pedido em desenvolvimento.";
     } catch (erro) {
