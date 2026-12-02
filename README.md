@@ -44,7 +44,7 @@ Não mova o `index.html` sozinho: mantenha as páginas e as pastas `css`, `js` e
 
 ## Como testar
 
-Crie um perfil com nome fictício, um e-mail como `aluno@example.com` e a senha de demonstração `lyps2026`. A senha é a mesma para todos os perfis. O formato do e-mail é validado, mas não é enviado código de confirmação. Isso não é autenticação segura.
+Crie um perfil com nome, e-mail e uma senha de pelo menos 8 caracteres. Para entrar de novo, use o mesmo e-mail e a mesma senha. O perfil fica guardado no navegador (localStorage), sem servidor, então não é uma autenticação segura.
 
 O copo para montagem custa R$ 22,00. Até quatro adicionais são grátis; do quinto em diante, cada adicional custa R$ 2,00. São oito opções, com uma porção de cada. Não há frete nem desconto.
 

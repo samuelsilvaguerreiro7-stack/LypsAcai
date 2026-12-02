@@ -5,14 +5,12 @@
 import { produtos, adicionais } from "./dados.js";
 
 // Nome usado para guardar o carrinho no localStorage.
-const chave = "lyps-previa-revisada";
+const chave = "lyps-carrinho";
 
 // Chaves que serão usadas pelos perfis e pedidos (ainda não usadas).
-const chavePerfis = "lyps-perfis";
+const chavePerfis = "lyps-clientes";
 
-const chaveSessao = "lyps-perfil-ativo-senha-teste";
-
-const senhaDeTeste = "lyps2026";
+const chaveSessao = "lyps-perfil-ativo";
 
 const chavePedidos = "lyps-pedidos";
 
@@ -24,7 +22,7 @@ function lerCarrinho() {
             return [];
         }
         let itens = JSON.parse(texto);
-        // Carrinho no formato antigo da prévia: [quantidade0, quantidade1, quantidade2].
+        // Carrinho no formato antigo: [quantidade0, quantidade1, quantidade2].
         if (itens.length === 3 && itens[0] === itens[0] * 1) {
             const antigos = itens;
             itens = [];
@@ -104,7 +102,6 @@ function adicionarItem(produto, escolhas) {
 export {
     chaveSessao,
     chavePerfis,
-    senhaDeTeste,
     lerCarrinho,
     salvarCarrinho,
     limparCarrinho,
