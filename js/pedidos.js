@@ -23,7 +23,7 @@ function iniciarPedidos() {
                 codigo.textContent = "Pedido LYPS-" + pedido.numero;
                 bloco.appendChild(codigo);
                 const estado = document.createElement("p");
-                estado.textContent = "Recebido — simulação";
+                estado.textContent = "Recebido";
                 bloco.appendChild(estado);
                 const recebimento = document.createElement("p");
                 recebimento.textContent = pedido.recebimento;

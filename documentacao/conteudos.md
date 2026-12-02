@@ -10,7 +10,7 @@ Os materiais foram consultados antes da reorganização. A separação usa os me
 | Biblioteca própria, import e export | `js/calculos.js`, importado pelas páginas que precisam calcular | `aula03-1.pdf`, páginas 22–24; `aula04.pdf`, construção de biblioteca |
 | Estrutura HTML e CSS | Sete páginas, navegação, formulários, estilos e adaptação por largura | `HTML_CSS-1.pdf`; organização em `fundamentosWeb.pdf` e requisitos das páginas 7–8 do projeto final |
 | DOM, eventos e formulários | Seleção de elementos, atualização de textos, criação de itens, cliques e envio de formulários | `eventos.pdf`; `createElement`, `appendChild` e `textContent` nos exemplos de `persistenciaDeDados-1.pdf` |
-| E-mail e senha de teste | Validação do e-mail (campo vazio e presença do @) e comparação da senha de demonstração | `eventos.pdf`, exemplo de formulário e páginas 36–37; `alert` nos exemplos do mesmo material |
+| E-mail e senha | Validação do e-mail (campo vazio e presença do @) e da senha (pelo menos 8 caracteres e igual à cadastrada no perfil) | `eventos.pdf`, exemplo de formulário e páginas 36–37; `alert` nos exemplos do mesmo material |
 | localStorage, sessionStorage e JSON | Carrinho, perfis, pedido salvo e perfil ativo | `persistenciaDeDados-1.pdf`, páginas 7–10 e exemplos seguintes |
 | Tratamento de erros | Leitura de dados, gravação, validação e conclusão do pedido | Exigido explicitamente em `projetoFinal_PraticaDeProgramacao.pdf`, página 6 |
 

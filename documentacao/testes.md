@@ -14,7 +14,7 @@ Os módulos foram executados em testes de lógica com Node e objetos simulando o
 | Carregar outro módulo com o mesmo armazenamento simulado | Carrinho mantido |
 | Montar copo com cinco adicionais | R$ 24,00 |
 | Concluir sem perfil ativo | Bloqueado |
-| Enviar senha vazia ou diferente de lyps2026 | Função de alerta acionada e acesso bloqueado |
+| Enviar senha vazia, curta ou diferente da cadastrada | Função de alerta acionada e acesso bloqueado |
 | Criar perfil com a senha de demonstração | Perfil ativo |
 | Selecionar entrega sem endereço | Bloqueado |
 | Concluir com dados válidos | Código LYPS-1 e carrinho limpo |
