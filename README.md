@@ -48,7 +48,7 @@ Crie um perfil com nome, e-mail e uma senha de pelo menos 8 caracteres. Para ent
 
 O copo para montagem custa R$ 22,00. Até quatro adicionais são grátis; do quinto em diante, cada adicional custa R$ 2,00. São oito opções, com uma porção de cada. Não há frete nem desconto.
 
-Entre no perfil e, no carrinho, clique em Finalizar pedido para abrir o checkout. Escolha retirada ou entrega e conclua. O código aparecerá na confirmação. Use o link Ver meus pedidos ou a aba Pedidos para consultar os detalhes. Na retirada, apresente o código de 4 números, como 1001.
+Entre no perfil e, no carrinho, clique em Finalizar pedido para abrir o checkout. Escolha retirada ou entrega e conclua. O código aparecerá na confirmação. Use o link Ver meus pedidos ou a aba Pedidos para consultar os detalhes. Na retirada, apresente o código de 4 números, como 4827.
 
 Os códigos são sequenciais apenas neste navegador. O status Recebido — simulação não é atualizado pela loja. Os dados não são compartilhados entre computadores. Ao mudar de endereço, porta ou navegador, os dados antigos podem não aparecer. Limpar os dados do navegador também remove o histórico.
 
