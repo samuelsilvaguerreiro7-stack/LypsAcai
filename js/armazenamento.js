@@ -174,7 +174,8 @@ function registrarPedido(perfil, itens, forma, recebimento) {
     } catch (erro) {
         throw "Não foi possível salvar o pedido. O carrinho foi mantido.";
     }
-    return "LYPS-" + pedido.numero;
+    // Código de 4 números: o pedido 1 vira 1001, o pedido 2 vira 1002...
+    return 1000 + pedido.numero;
 }
 
 export {

@@ -20,7 +20,7 @@ function iniciarPedidos() {
                 encontrados++;
                 const bloco = document.createElement("section");
                 const codigo = document.createElement("h2");
-                codigo.textContent = "Pedido LYPS-" + pedido.numero;
+                codigo.textContent = "Pedido " + (1000 + pedido.numero);
                 bloco.appendChild(codigo);
                 const estado = document.createElement("p");
                 estado.textContent = "Recebido";
@@ -40,9 +40,9 @@ function iniciarPedidos() {
                 bloco.appendChild(total);
                 const aviso = document.createElement("p");
                 if (pedido.forma === "retirada") {
-                    aviso.textContent = "Apresente o código LYPS-" + pedido.numero + " na retirada.";
+                    aviso.textContent = "Apresente o código " + (1000 + pedido.numero) + " na retirada.";
                 } else {
-                    aviso.textContent = "Código para identificar seu pedido: LYPS-" + pedido.numero + ".";
+                    aviso.textContent = "Código para identificar seu pedido: " + (1000 + pedido.numero) + ".";
                 }
                 bloco.appendChild(aviso);
                 lista.appendChild(bloco);
