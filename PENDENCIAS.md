@@ -21,7 +21,7 @@ Versão em andamento (branch `versao-inicial`). O visual está pronto e as pági
 |---|---|---|
 | 1 | Botão "Adicionar ao carrinho" do copo montado | `js/montar.js` |
 | 2 | Botões Aumentar, Diminuir e Remover no carrinho | `js/carrinho.js` |
-| 3 | Perfis: criar, entrar e sair (validar e-mail e senha de teste) | `js/armazenamento.js`, `js/perfil.js` |
+| 3 | Perfis: criar (com nome, e-mail e senha), entrar e sair, validando e-mail e senha | `js/armazenamento.js`, `js/perfil.js` |
 | 4 | Concluir o pedido: retirada ou entrega, gravar o pedido e gerar o código LYPS | `js/armazenamento.js`, `js/checkout.js` |
 | 5 | Menu mostrar "Meu perfil" quando alguém estiver conectado | `js/comum.js` |
 | 6 | Página de pedidos: HTML e lista dos pedidos do perfil | `pedidos.html`, `js/pedidos.js` |
