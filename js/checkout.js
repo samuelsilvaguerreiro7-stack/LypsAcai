@@ -17,7 +17,7 @@ function atualizarTotal() {
 // 1. exibirPerfil(): mostrar nome e e-mail do perfil conectado em #checkout-nome e #checkout-email.
 // 2. escolherForma(forma): guardar "retirada" ou "entrega" e escrever a escolha em #forma-escolhida.
 // 3. concluirPedido(): conferir perfil, carrinho e forma (endereço só na entrega),
-//    chamar registrarPedido, limparCarrinho e mostrar o código LYPS.
+//    chamar registrarPedido, limparCarrinho e mostrar o código de 4 números.
 // 4. Ligar os botões #escolher-retirada, #escolher-entrega e #concluir-pedido.
 
 iniciarCabecalho();

@@ -96,7 +96,7 @@ function adicionarItem(produto, escolhas) {
 
 // TODO (pendência 4): pedidos
 // - lerPedidos(): ler a lista de pedidos de chavePedidos.
-// - registrarPedido(perfil, itens, forma, recebimento): montar o pedido com código "LYPS-" + número,
+// - registrarPedido(perfil, itens, forma, recebimento): montar o pedido com o código de 4 números (1000 + número: 1001, 1002...),
 //   o total (calcularTotal de calculos.js), salvar a lista e devolver o código.
 
 export {
