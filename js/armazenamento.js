@@ -7,7 +7,7 @@ const chavePerfis = "lyps-clientes";
 
 const chaveSessao = "lyps-perfil-ativo";
 
-const chavePedidos = "lyps-pedidos";
+const chavePedidos = "lyps-meus-pedidos";
 
 function lerCarrinho() {
     try {
@@ -128,7 +128,7 @@ function lerPedidos() {
         }
         const pedidos = JSON.parse(texto);
         pedidos.forEach(function(pedido, indice) {
-            if (pedido.numero !== indice + 1 || pedido.email.trim() === "" || pedido.nome.trim() === "" || pedido.recebimento.trim() === "" || pedido.total !== pedido.total * 1 || pedido.total <= 0) {
+            if (pedido.numero !== indice + 1 || pedido.codigo < 1000 || pedido.codigo > 9999 || pedido.email.trim() === "" || pedido.nome.trim() === "" || pedido.recebimento.trim() === "" || pedido.total !== pedido.total * 1 || pedido.total <= 0) {
                 throw "Pedido inválido.";
             }
             if (pedido.forma !== "retirada" && pedido.forma !== "entrega") {
@@ -159,8 +159,17 @@ function registrarPedido(perfil, itens, forma, recebimento) {
         }
         resumo.push(texto);
     }
+    // Código aleatório de 4 números (de 1000 a 9999), sorteado de novo se já existir.
+    let codigo = Math.floor(Math.random() * 9000) + 1000;
+    for (let i = 0; i < pedidos.length; i++) {
+        if (pedidos[i].codigo === codigo) {
+            codigo = Math.floor(Math.random() * 9000) + 1000;
+            i = -1;
+        }
+    }
     const pedido = {
         numero: pedidos.length + 1,
+        codigo: codigo,
         email: perfil.email,
         nome: perfil.nome,
         forma: forma,
@@ -174,8 +183,7 @@ function registrarPedido(perfil, itens, forma, recebimento) {
     } catch (erro) {
         throw "Não foi possível salvar o pedido. O carrinho foi mantido.";
     }
-    // Código de 4 números: o pedido 1 vira 1001, o pedido 2 vira 1002...
-    return 1000 + pedido.numero;
+    return pedido.codigo;
 }
 
 export {
