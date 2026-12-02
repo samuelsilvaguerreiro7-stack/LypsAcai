@@ -1,7 +1,6 @@
 import {
     chavePerfis,
     chaveSessao,
-    senhaDeTeste,
     lerPerfis,
     procurarPerfil,
     perfilAtivo
@@ -39,13 +38,10 @@ function validarEmail(texto) {
 
 function validarSenha(texto) {
     if (texto === "") {
-        throw "Informe a senha de teste.";
+        throw "Informe sua senha.";
     }
     if (texto.length < 8) {
         throw "A senha precisa ter pelo menos 8 caracteres.";
-    }
-    if (texto !== senhaDeTeste) {
-        throw "Senha incorreta. Para esta demonstração, use lyps2026.";
     }
 }
 
@@ -77,13 +73,15 @@ function acessar(modo) {
                 throw "Informe seu nome com pelo menos 3 caracteres.";
             }
             if (perfil !== null) {
-                throw "Já existe um perfil com este e-mail neste navegador. Escolha Entrar.";
+                throw "Já existe um perfil com este e-mail. Escolha Entrar.";
             }
-            perfil = {nome: nome.value.trim(), email: enderecoEmail};
+            perfil = {nome: nome.value.trim(), email: enderecoEmail, senha: senha.value};
             perfis.push(perfil);
             localStorage.setItem(chavePerfis, JSON.stringify(perfis));
         } else if (perfil === null) {
-            throw "Não encontramos este e-mail neste navegador. Escolha Criar perfil.";
+            throw "Não encontramos este e-mail. Escolha Criar perfil.";
+        } else if (perfil.senha !== senha.value) {
+            throw "Senha incorreta.";
         }
         sessionStorage.setItem(chaveSessao, perfil.email);
         mensagem.textContent = "Perfil conectado! Agora você pode ir para o checkout.";

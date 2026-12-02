@@ -64,7 +64,7 @@ function concluirPedido() {
             recebimento = "Entrega para " + perfil.nome + ". Endereço: " + endereco.value.trim() + ".";
         }
         const codigo = registrarPedido(perfil, itens, forma, recebimento);
-        let aviso = "Pedido de teste realizado com sucesso! Código: " + codigo + ".";
+        let aviso = "Pedido realizado com sucesso! Código: " + codigo + ".";
         try {
             limparCarrinho();
         } catch (erro) {

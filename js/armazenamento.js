@@ -1,13 +1,11 @@
 import { produtos, adicionais, descreverAdicionais } from "./dados.js";
 import { calcularTotal } from "./calculos.js";
 
-const chave = "lyps-previa-revisada";
+const chave = "lyps-carrinho";
 
-const chavePerfis = "lyps-perfis";
+const chavePerfis = "lyps-clientes";
 
-const chaveSessao = "lyps-perfil-ativo-senha-teste";
-
-const senhaDeTeste = "lyps2026";
+const chaveSessao = "lyps-perfil-ativo";
 
 const chavePedidos = "lyps-pedidos";
 
@@ -89,14 +87,9 @@ function lerPerfis() {
         let perfis = [];
         if (texto !== null) {
             perfis = JSON.parse(texto);
-        } else {
-            const antigo = localStorage.getItem("lyps-cadastro");
-            if (antigo !== null) {
-                perfis.push(JSON.parse(antigo));
-            }
         }
         perfis.forEach(function(perfil) {
-            if (perfil.nome.trim().length < 3 || perfil.email.trim() === "") {
+            if (perfil.nome.trim().length < 3 || perfil.email.trim() === "" || perfil.senha.length < 8) {
                 throw "Perfil inválido.";
             }
         });
@@ -188,7 +181,6 @@ export {
     chave,
     chavePerfis,
     chaveSessao,
-    senhaDeTeste,
     chavePedidos,
     lerCarrinho,
     salvarCarrinho,
