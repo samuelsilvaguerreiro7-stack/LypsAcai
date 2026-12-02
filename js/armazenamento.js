@@ -12,7 +12,7 @@ const chavePerfis = "lyps-clientes";
 
 const chaveSessao = "lyps-perfil-ativo";
 
-const chavePedidos = "lyps-pedidos";
+const chavePedidos = "lyps-meus-pedidos";
 
 // Lê o carrinho e confere se cada item é válido. Se algo estiver errado, lança um erro.
 function lerCarrinho() {
@@ -96,7 +96,7 @@ function adicionarItem(produto, escolhas) {
 
 // TODO (pendência 4): pedidos
 // - lerPedidos(): ler a lista de pedidos de chavePedidos.
-// - registrarPedido(perfil, itens, forma, recebimento): montar o pedido com o código de 4 números (1000 + número: 1001, 1002...),
+// - registrarPedido(perfil, itens, forma, recebimento): montar o pedido com um código aleatório de 4 números (Math.random, de 1000 a 9999, sem repetir),
 //   o total (calcularTotal de calculos.js), salvar a lista e devolver o código.
 
 export {
