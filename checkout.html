@@ -39,8 +39,10 @@
                         <button type="button" class="secundario" id="escolher-retirada">Retirada</button>
                         <button type="button" class="secundario" id="escolher-entrega">Entrega</button>
                         <p id="forma-escolhida"></p>
-                        <label for="endereco">Endereço de entrega (só para entrega)</label>
-                        <input type="text" id="endereco" name="endereco">
+                        <div id="campo-endereco" hidden>
+                            <label for="endereco">Endereço de entrega</label>
+                            <input type="text" id="endereco" name="endereco">
+                        </div>
                         <button type="button" id="concluir-pedido">Concluir pedido</button>
                         <p id="confirmacao"></p>
                     </div>

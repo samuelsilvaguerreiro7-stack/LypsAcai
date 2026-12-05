@@ -6,6 +6,7 @@ const mensagem = document.querySelector("#mensagem-checkout");
 const total = document.querySelector("#total");
 const formaEscolhida = document.querySelector("#forma-escolhida");
 const endereco = document.querySelector("#endereco");
+const campoEndereco = document.querySelector("#campo-endereco");
 let forma = "";
 
 function exibirPerfil() {
@@ -36,8 +37,10 @@ function escolherForma(novaForma) {
     forma = novaForma;
     if (forma === "entrega") {
         formaEscolhida.textContent = "Forma escolhida: Entrega. Informe o endereço abaixo.";
+        campoEndereco.hidden = false;
     } else {
         formaEscolhida.textContent = "Forma escolhida: Retirada na loja.";
+        campoEndereco.hidden = true;
     }
 }
 
@@ -71,8 +74,8 @@ function concluirPedido() {
             aviso += " O pedido foi salvo, mas não foi possível limpar o carrinho. Não envie os mesmos itens novamente.";
         }
         atualizarContagem();
-        mensagem.textContent = aviso;
-        document.querySelector("#confirmacao").textContent = "Consulte o código e os detalhes na aba Pedidos.";
+        alert(aviso);
+        window.location.href = "pedidos.html";
     } catch (erro) {
         mensagem.textContent = erro;
         alert(erro);
