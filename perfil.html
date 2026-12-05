@@ -22,34 +22,35 @@
                 </nav>
             </div>
         </header>
-        <main>
-            <h1>Meu perfil</h1>
-            <p id="status-perfil" class="introducao"></p>
-            <p id="mensagem-perfil" class="mensagem"></p>
-            <div class="pedido">
-                <section class="formulario">
-                    <h2 class="titulo-acesso">Entre ou crie seu perfil</h2>
-                    <label for="perfil-nome-acesso">Seu nome (só para criar perfil)</label>
-                    <input type="text" id="perfil-nome-acesso" name="nome">
+        <main class="area-login">
+            <section class="cartao-login">
+                <p class="chamada">LYPS AÇAÍ</p>
+                <h1 id="titulo-login">Bem-vindo de volta</h1>
+                <p id="status-perfil" class="introducao"></p>
+                <div id="area-formulario">
+                    <div class="abas">
+                        <button type="button" id="aba-entrar" class="aba aba-ativa">Entrar</button>
+                        <button type="button" id="aba-criar" class="aba">Criar conta</button>
+                    </div>
+                    <div id="campo-nome" class="escondido">
+                        <label for="perfil-nome-acesso">Nome</label>
+                        <input type="text" id="perfil-nome-acesso" name="nome" placeholder="Como podemos te chamar?">
+                    </div>
                     <label for="perfil-email-acesso">E-mail</label>
-                    <input type="email" id="perfil-email-acesso" name="email">
+                    <input type="email" id="perfil-email-acesso" name="email" placeholder="nome@exemplo.com">
                     <label for="perfil-senha">Senha</label>
-                    <input type="password" id="perfil-senha" name="senha">
-                    <p class="aviso">A senha precisa ter pelo menos 8 caracteres.</p>
-                    <button type="button" id="entrar">Entrar</button>
-                    <button type="button" class="secundario" id="criar-perfil">Criar perfil e entrar</button>
-                    <button type="button" class="secundario" id="sair-perfil">Sair do perfil</button>
-                </section>
-                <section class="resumo">
-                    <p class="chamada">SEU PERFIL</p>
-                    <h2>Um perfil para seu pedido</h2>
-                    <p>O pedido só pode ser concluído com um perfil conectado.</p>
-                    <p>Primeira vez aqui? Preencha nome, e-mail e uma senha e clique em “Criar perfil e entrar”. Já tem perfil? Use seu e-mail e sua senha.</p>
-                    <p class="aviso">Por segurança, você sai do perfil ao fechar a aba.</p>
-                    <a class="botao" href="checkout.html">Ir para o checkout</a>
-                    <a class="secundario botao" href="pedidos.html">Ver meus pedidos</a>
-                </section>
-            </div>
+                    <input type="password" id="perfil-senha" name="senha" placeholder="Mínimo de 8 caracteres">
+                    <button type="button" id="entrar" class="botao-largo">Entrar</button>
+                    <button type="button" id="criar-perfil" class="botao-largo escondido">Criar conta</button>
+                </div>
+                <div id="area-conectado" class="escondido">
+                    <a class="botao botao-largo" href="cardapio.html">Fazer um pedido</a>
+                    <a class="secundario botao botao-largo" href="pedidos.html">Ver meus pedidos</a>
+                    <button type="button" class="secundario botao-largo" id="sair-perfil">Sair da conta</button>
+                </div>
+                <p id="mensagem-perfil" class="mensagem"></p>
+                <p class="aviso">Por segurança, você sai da conta ao fechar a aba.</p>
+            </section>
         </main>
         <footer>
             <strong>Lyps Açaí</strong>

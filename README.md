@@ -10,11 +10,11 @@ Projeto acadêmico da disciplina Prática de Programação. Site feito com HTML,
 | `cardapio.html` | `js/cardapio.js` | Produtos e botões de adicionar |
 | `montar.html` | `js/montar.js` | Copo de 500 ml e seleção de adicionais |
 | `carrinho.html` | `js/carrinho.js` | Quantidades, remoção e total |
-| `perfil.html` | `js/perfil.js` | Criar perfil, entrar e sair |
+| `perfil.html` | `js/perfil.js` | Tela de login: entrar ou criar conta (abas) e sair |
 | `checkout.html` | `js/checkout.js` | Retirada ou entrega e conclusão do pedido |
 | `pedidos.html` | `js/pedidos.js` | Histórico e código de retirada |
 
-O arquivo `css/estilo.css` é compartilhado pelas páginas. A pasta `imagens/` contém a logo, o copo para montagem, os copos Clássico, Beijo Roxo e Choco Lyps e o cardápio ilustrado. A identidade usa uma boca sorridente com lábios roxos, dentes brancos e interior vermelho. O Choco Lyps contém açaí, creme de avelã, leite em pó e paçoca. O cardápio ilustrado pode ser aberto pelo link na página do cardápio.
+O arquivo `css/estilo.css` é compartilhado pelas páginas. A pasta `imagens/` contém a logo, o copo para montagem e os copos Clássico, Beijo Roxo e Choco Lyps. A identidade usa uma boca sorridente com lábios roxos, dentes brancos e interior vermelho. O Choco Lyps contém açaí, creme de avelã, leite em pó e paçoca.
 
 Os arquivos compartilhados são:
 

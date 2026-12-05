@@ -12,6 +12,14 @@ const mensagem = document.querySelector("#mensagem-perfil");
 const nome = document.querySelector("#perfil-nome-acesso");
 const email = document.querySelector("#perfil-email-acesso");
 const senha = document.querySelector("#perfil-senha");
+const titulo = document.querySelector("#titulo-login");
+const abaEntrar = document.querySelector("#aba-entrar");
+const abaCriar = document.querySelector("#aba-criar");
+const campoNome = document.querySelector("#campo-nome");
+const botaoEntrar = document.querySelector("#entrar");
+const botaoCriar = document.querySelector("#criar-perfil");
+const areaFormulario = document.querySelector("#area-formulario");
+const areaConectado = document.querySelector("#area-conectado");
 
 function mostrarErroPerfil(texto) {
     mensagem.textContent = texto;
@@ -49,9 +57,14 @@ function exibirStatus() {
     try {
         const perfil = perfilAtivo();
         if (perfil === null) {
-            status.textContent = "Nenhum perfil conectado. Entre ou crie um perfil para concluir seu pedido.";
+            status.textContent = "Entre ou crie sua conta para concluir seu pedido.";
+            areaFormulario.classList.remove("escondido");
+            areaConectado.classList.add("escondido");
         } else {
-            status.textContent = "Conectado como " + perfil.nome + " (" + perfil.email + ").";
+            titulo.textContent = "Olá, " + perfil.nome + "!";
+            status.textContent = "Você está conectado como " + perfil.email + ".";
+            areaFormulario.classList.add("escondido");
+            areaConectado.classList.remove("escondido");
         }
     } catch (erro) {
         status.textContent = erro;
@@ -73,18 +86,19 @@ function acessar(modo) {
                 throw "Informe seu nome com pelo menos 3 caracteres.";
             }
             if (perfil !== null) {
-                throw "Já existe um perfil com este e-mail. Escolha Entrar.";
+                throw "Já existe uma conta com este e-mail. Use a aba Entrar.";
             }
             perfil = {nome: nome.value.trim(), email: enderecoEmail, senha: senha.value};
             perfis.push(perfil);
             localStorage.setItem(chavePerfis, JSON.stringify(perfis));
         } else if (perfil === null) {
-            throw "Não encontramos este e-mail. Escolha Criar perfil.";
+            throw "Não encontramos este e-mail. Use a aba Criar conta.";
         } else if (perfil.senha !== senha.value) {
             throw "Senha incorreta.";
         }
         sessionStorage.setItem(chaveSessao, perfil.email);
-        mensagem.textContent = "Perfil conectado! Agora você pode ir para o checkout.";
+        mensagem.textContent = "Tudo certo! Levando você ao cardápio...";
+        window.location.href = "cardapio.html";
     } catch (erro) {
         mostrarErroPerfil("Não foi possível acessar o perfil. " + erro);
     } finally {
@@ -92,12 +106,35 @@ function acessar(modo) {
     }
 }
 
-document.querySelector("#entrar").addEventListener("click", function() { acessar("entrar"); });
-document.querySelector("#criar-perfil").addEventListener("click", function() { acessar("criar"); });
+// Troca entre as abas "Entrar" e "Criar conta"
+function mostrarAba(modo) {
+    mensagem.textContent = "";
+    if (modo === "criar") {
+        titulo.textContent = "Crie sua conta";
+        campoNome.classList.remove("escondido");
+        botaoCriar.classList.remove("escondido");
+        botaoEntrar.classList.add("escondido");
+        abaCriar.classList.add("aba-ativa");
+        abaEntrar.classList.remove("aba-ativa");
+    } else {
+        titulo.textContent = "Bem-vindo de volta";
+        campoNome.classList.add("escondido");
+        botaoCriar.classList.add("escondido");
+        botaoEntrar.classList.remove("escondido");
+        abaEntrar.classList.add("aba-ativa");
+        abaCriar.classList.remove("aba-ativa");
+    }
+}
+
+abaEntrar.addEventListener("click", function() { mostrarAba("entrar"); });
+abaCriar.addEventListener("click", function() { mostrarAba("criar"); });
+botaoEntrar.addEventListener("click", function() { acessar("entrar"); });
+botaoCriar.addEventListener("click", function() { acessar("criar"); });
 document.querySelector("#sair-perfil").addEventListener("click", function() {
     try {
         sessionStorage.removeItem(chaveSessao);
-        mensagem.textContent = "Você saiu do perfil.";
+        mostrarAba("entrar");
+        mensagem.textContent = "Você saiu da conta.";
     } catch (erro) {
         mostrarErroPerfil("Não foi possível sair do perfil.");
     }
