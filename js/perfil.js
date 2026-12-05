@@ -58,13 +58,13 @@ function exibirStatus() {
         const perfil = perfilAtivo();
         if (perfil === null) {
             status.textContent = "Entre ou crie sua conta para concluir seu pedido.";
-            areaFormulario.classList.remove("escondido");
-            areaConectado.classList.add("escondido");
+            areaFormulario.hidden = false;
+            areaConectado.hidden = true;
         } else {
             titulo.textContent = "Olá, " + perfil.nome + "!";
             status.textContent = "Você está conectado como " + perfil.email + ".";
-            areaFormulario.classList.add("escondido");
-            areaConectado.classList.remove("escondido");
+            areaFormulario.hidden = true;
+            areaConectado.hidden = false;
         }
     } catch (erro) {
         status.textContent = erro;
@@ -111,16 +111,16 @@ function mostrarAba(modo) {
     mensagem.textContent = "";
     if (modo === "criar") {
         titulo.textContent = "Crie sua conta";
-        campoNome.classList.remove("escondido");
-        botaoCriar.classList.remove("escondido");
-        botaoEntrar.classList.add("escondido");
+        campoNome.hidden = false;
+        botaoCriar.hidden = false;
+        botaoEntrar.hidden = true;
         abaCriar.classList.add("aba-ativa");
         abaEntrar.classList.remove("aba-ativa");
     } else {
         titulo.textContent = "Bem-vindo de volta";
-        campoNome.classList.add("escondido");
-        botaoCriar.classList.add("escondido");
-        botaoEntrar.classList.remove("escondido");
+        campoNome.hidden = true;
+        botaoCriar.hidden = true;
+        botaoEntrar.hidden = false;
         abaEntrar.classList.add("aba-ativa");
         abaCriar.classList.remove("aba-ativa");
     }

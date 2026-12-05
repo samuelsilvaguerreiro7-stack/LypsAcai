@@ -418,19 +418,13 @@ nav .ativo {
     background-color: #f1e4ef;
 }
 /* Página de login (perfil.html) */
-.area-login {
-    max-width: 440px;
-}
 .cartao-login {
     background-color: #ffffff;
     border: 1px solid #e3d6dc;
-    border-radius: 16px;
-    padding: 32px 28px;
-    box-shadow: 0 10px 30px rgba(77, 21, 63, 0.12);
+    padding: 32px 24px;
     text-align: center;
 }
 .cartao-login h1 {
-    font-size: 32px;
     margin: 0 0 8px;
 }
 .cartao-login .introducao {
@@ -439,55 +433,34 @@ nav .ativo {
 .abas {
     display: grid;
     grid-template-columns: 50% 50%;
-    background-color: #f1e4ef;
-    border-radius: 10px;
-    padding: 4px;
     margin: 0 0 8px;
 }
 .aba {
-    background-color: #f1e4ef;
-    color: #78516d;
-    border: 0;
-    border-radius: 8px;
-    padding: 10px;
-    cursor: pointer;
-}
-.aba-ativa {
     background-color: #ffffff;
     color: #4d153f;
+    border: 1px solid #e3d6dc;
+    padding: 12px 6px;
+}
+.aba-ativa {
+    background-color: #f1e4ef;
     font-weight: bold;
 }
 .cartao-login label {
     text-align: left;
-    margin: 16px 0 6px;
-}
-.cartao-login input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 12px 14px;
-    border-radius: 8px;
-}
-.cartao-login input:focus {
-    outline: 2px solid #581447;
 }
 .botao-largo {
-    display: block;
     width: 100%;
-    box-sizing: border-box;
-    border-radius: 8px;
+    margin: 20px 0 0;
+}
+.cartao-login .botao {
+    display: block;
     margin: 12px 0 0;
-    cursor: pointer;
-}
-.cartao-login .botao-largo {
-    margin-top: 20px;
-}
-#area-conectado .botao-largo {
-    margin-top: 12px;
 }
 .cartao-login .aviso {
-    margin: 8px 0 0;
+    margin: 16px 0 0;
 }
-/* Fica por último para esconder qualquer elemento */
-.escondido {
-    display: none;
+@media (min-width: 760px) {
+    .area-login {
+        width: 40%;
+    }
 }
