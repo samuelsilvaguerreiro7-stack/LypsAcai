@@ -16,9 +16,9 @@ function atualizarContagem() {
         const itens = lerCarrinho();
         let quantidade = 0;
         for (let i = 0; i < itens.length; i++) { quantidade += itens[i].quantidade; }
-        document.querySelector("#menu-2").textContent = "Carrinho (" + quantidade + ")";
+        document.querySelector("#menu-2").textContent = "🛒 Carrinho (" + quantidade + ")";
     } catch (erro) {
-        document.querySelector("#menu-2").textContent = "Carrinho";
+        document.querySelector("#menu-2").textContent = "🛒 Carrinho";
     }
 }
 
