@@ -4,10 +4,7 @@ import { iniciarCabecalho, atualizarContagem } from "./comum.js";
 
 const mensagem = document.querySelector("#mensagem-checkout");
 const total = document.querySelector("#total");
-const formaEscolhida = document.querySelector("#forma-escolhida");
-const endereco = document.querySelector("#endereco");
-const campoEndereco = document.querySelector("#campo-endereco");
-let forma = "";
+const localRetirada = "UEG Câmpus Laranjeiras (Rua Prof. Alfredo de Castro, 9175 — Parque das Laranjeiras, Goiânia – GO)";
 
 function exibirPerfil() {
     try {
@@ -18,6 +15,9 @@ function exibirPerfil() {
         } else {
             document.querySelector("#checkout-nome").textContent = perfil.nome;
             document.querySelector("#checkout-email").textContent = perfil.email;
+            if (perfil.telefone !== undefined) {
+                document.querySelector("#checkout-telefone").textContent = "Telefone: " + perfil.telefone;
+            }
         }
     } catch (erro) {
         mensagem.textContent = erro;
@@ -33,17 +33,6 @@ function atualizarTotal() {
     }
 }
 
-function escolherForma(novaForma) {
-    forma = novaForma;
-    if (forma === "entrega") {
-        formaEscolhida.textContent = "Forma escolhida: Entrega. Informe o endereço abaixo.";
-        campoEndereco.hidden = false;
-    } else {
-        formaEscolhida.textContent = "Forma escolhida: Retirada na loja.";
-        campoEndereco.hidden = true;
-    }
-}
-
 function concluirPedido() {
     mensagem.textContent = "";
     document.querySelector("#confirmacao").textContent = "";
@@ -56,17 +45,12 @@ function concluirPedido() {
         if (itens.length === 0) {
             throw "Seu carrinho está vazio. Adicione um produto antes de concluir.";
         }
-        if (forma !== "retirada" && forma !== "entrega") {
-            throw "Escolha retirada ou entrega.";
+        let recebimento = "Retirada em nome de " + perfil.nome;
+        if (perfil.telefone !== undefined) {
+            recebimento += ", telefone " + perfil.telefone + ",";
         }
-        let recebimento = "Retirada em nome de " + perfil.nome + ".";
-        if (forma === "entrega") {
-            if (endereco.value.trim() === "") {
-                throw "Informe o endereço de entrega.";
-            }
-            recebimento = "Entrega para " + perfil.nome + ". Endereço: " + endereco.value.trim() + ".";
-        }
-        const codigo = registrarPedido(perfil, itens, forma, recebimento);
+        recebimento += " na " + localRetirada + ".";
+        const codigo = registrarPedido(perfil, itens, "retirada", recebimento);
         let aviso = "Pedido realizado com sucesso! Código: " + codigo + ".";
         try {
             limparCarrinho();
@@ -84,11 +68,8 @@ function concluirPedido() {
     }
 }
 
-document.querySelector("#escolher-retirada").addEventListener("click", function() { escolherForma("retirada"); });
-document.querySelector("#escolher-entrega").addEventListener("click", function() { escolherForma("entrega"); });
 document.querySelector("#concluir-pedido").addEventListener("click", concluirPedido);
 
 iniciarCabecalho();
 exibirPerfil();
-escolherForma("retirada");
 atualizarTotal();

@@ -11,11 +11,13 @@ const status = document.querySelector("#status-perfil");
 const mensagem = document.querySelector("#mensagem-perfil");
 const nome = document.querySelector("#perfil-nome-acesso");
 const email = document.querySelector("#perfil-email-acesso");
+const telefone = document.querySelector("#perfil-telefone");
 const senha = document.querySelector("#perfil-senha");
 const titulo = document.querySelector("#titulo-login");
 const abaEntrar = document.querySelector("#aba-entrar");
 const abaCriar = document.querySelector("#aba-criar");
 const campoNome = document.querySelector("#campo-nome");
+const campoTelefone = document.querySelector("#campo-telefone");
 const botaoEntrar = document.querySelector("#entrar");
 const botaoCriar = document.querySelector("#criar-perfil");
 const areaFormulario = document.querySelector("#area-formulario");
@@ -85,10 +87,13 @@ function acessar(modo) {
             if (nome.value.trim().length < 3) {
                 throw "Informe seu nome com pelo menos 3 caracteres.";
             }
+            if (telefone.value.trim().length < 10) {
+                throw "Informe seu telefone com DDD, como (62) 99999-9999.";
+            }
             if (perfil !== null) {
                 throw "Já existe uma conta com este e-mail. Use a aba Entrar.";
             }
-            perfil = {nome: nome.value.trim(), email: enderecoEmail, senha: senha.value};
+            perfil = {nome: nome.value.trim(), email: enderecoEmail, telefone: telefone.value.trim(), senha: senha.value};
             perfis.push(perfil);
             localStorage.setItem(chavePerfis, JSON.stringify(perfis));
         } else if (perfil === null) {
@@ -112,6 +117,7 @@ function mostrarAba(modo) {
     if (modo === "criar") {
         titulo.textContent = "Crie sua conta";
         campoNome.hidden = false;
+        campoTelefone.hidden = false;
         botaoCriar.hidden = false;
         botaoEntrar.hidden = true;
         abaCriar.classList.add("aba-ativa");
@@ -119,6 +125,7 @@ function mostrarAba(modo) {
     } else {
         titulo.textContent = "Bem-vindo de volta";
         campoNome.hidden = true;
+        campoTelefone.hidden = true;
         botaoCriar.hidden = true;
         botaoEntrar.hidden = false;
         abaEntrar.classList.add("aba-ativa");

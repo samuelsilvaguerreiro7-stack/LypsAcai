@@ -11,7 +11,7 @@ Projeto acadêmico da disciplina Prática de Programação. Site feito com HTML,
 | `montar.html` | `js/montar.js` | Copo de 500 ml e seleção de adicionais |
 | `carrinho.html` | `js/carrinho.js` | Quantidades, remoção e total |
 | `perfil.html` | `js/perfil.js` | Tela de login: entrar ou criar conta (abas) e sair |
-| `checkout.html` | `js/checkout.js` | Retirada ou entrega e conclusão do pedido |
+| `checkout.html` | `js/checkout.js` | Retirada na UEG Câmpus Laranjeiras e conclusão do pedido |
 | `pedidos.html` | `js/pedidos.js` | Histórico e código de retirada |
 
 O arquivo `css/estilo.css` é compartilhado pelas páginas. A pasta `imagens/` contém a logo, o copo para montagem e os copos Clássico, Beijo Roxo e Choco Lyps. A identidade usa uma boca sorridente com lábios roxos, dentes brancos e interior vermelho. O Choco Lyps contém açaí, creme de avelã, leite em pó e paçoca.
@@ -48,7 +48,7 @@ Crie um perfil com nome, e-mail e uma senha de pelo menos 8 caracteres. Para ent
 
 O copo para montagem custa R$ 22,00. Até quatro adicionais são grátis; do quinto em diante, cada adicional custa R$ 2,00. São oito opções, com uma porção de cada. Não há frete nem desconto.
 
-Entre no perfil e, no carrinho, clique em Finalizar pedido para abrir o checkout. Escolha retirada ou entrega e conclua. O código aparecerá na confirmação. Use o link Ver meus pedidos ou a aba Pedidos para consultar os detalhes. Na retirada, apresente o código de 4 números, como 4827.
+Entre no perfil e, no carrinho, clique em Finalizar pedido para abrir o checkout. Confira o local de retirada (UEG Câmpus Laranjeiras, Rua Prof. Alfredo de Castro, 9175, Parque das Laranjeiras, Goiânia) e conclua. O código aparecerá na confirmação. Use o link Ver meus pedidos ou a aba Pedidos para consultar os detalhes. Na retirada, apresente o código de 4 números, como 4827.
 
 Os códigos são sequenciais apenas neste navegador. O status Recebido — simulação não é atualizado pela loja. Os dados não são compartilhados entre computadores. Ao mudar de endereço, porta ou navegador, os dados antigos podem não aparecer. Limpar os dados do navegador também remove o histórico.
 

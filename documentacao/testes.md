@@ -16,7 +16,7 @@ Os módulos foram executados em testes de lógica com Node e objetos simulando o
 | Concluir sem perfil ativo | Bloqueado |
 | Enviar senha vazia, curta ou diferente da cadastrada | Função de alerta acionada e acesso bloqueado |
 | Criar perfil com a senha de demonstração | Perfil ativo |
-| Selecionar entrega sem endereço | Bloqueado |
+| Criar conta sem telefone (menos de 10 caracteres) | Bloqueado |
 | Concluir com dados válidos | Código de 4 números e carrinho limpo |
 | Abrir Pedidos após concluir | Pedido e código presentes |
 | Concluir com carrinho vazio | Bloqueado |
