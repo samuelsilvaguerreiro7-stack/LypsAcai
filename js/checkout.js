@@ -4,7 +4,7 @@ import { iniciarCabecalho, atualizarContagem } from "./comum.js";
 
 const mensagem = document.querySelector("#mensagem-checkout");
 const total = document.querySelector("#total");
-const localRetirada = "UEG Câmpus Laranjeiras (Rua Prof. Alfredo de Castro, 9175 — Parque das Laranjeiras, Goiânia – GO)";
+const localRetirada = "UEG (Rua Prof. Alfredo de Castro, 9175 — Goiânia – GO, CEP 74855-130)";
 
 function exibirPerfil() {
     try {
