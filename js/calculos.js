@@ -1,4 +1,4 @@
-import { precos, precoExtra, limiteGratis, descontoMinimo, descontoPorcentagem } from "./dados.js";
+import { precos, precoExtra, limiteGratis } from "./dados.js";
 
 function calcularSubtotal(preco, quantidade) {
     return preco * quantidade;
@@ -36,25 +36,11 @@ function calcularTotal(itens) {
     return total;
 }
 
-function calcularDesconto(total) {
-    if (total >= descontoMinimo) {
-        return Math.floor(total * descontoPorcentagem / 100);
-    }
-    return 0;
-}
-
-function calcularTotalFinal(itens) {
-    const total = calcularTotal(itens);
-    return total - calcularDesconto(total);
-}
-
 export {
     calcularSubtotal,
     mostrarValor,
     contarAdicionais,
     calcularExtras,
     precoDoItem,
-    calcularTotal,
-    calcularDesconto,
-    calcularTotalFinal
+    calcularTotal
 };

@@ -24,17 +24,11 @@ function descreverAdicionais(escolhas) {
     return "Adicionais: " + texto + ".";
 }
 
-const descontoMinimo = 50;
-
-const descontoPorcentagem = 10;
-
 export {
     produtos,
     precos,
     adicionais,
     precoExtra,
     limiteGratis,
-    descreverAdicionais,
-    descontoMinimo,
-    descontoPorcentagem
+    descreverAdicionais
 };
