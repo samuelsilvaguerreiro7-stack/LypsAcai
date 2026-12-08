@@ -1,5 +1,5 @@
 import { perfilAtivo, lerCarrinho, limparCarrinho, registrarPedido } from "./armazenamento.js";
-import { calcularTotal, mostrarValor } from "./calculos.js";
+import { calcularTotal, mostrarValor, calcularDesconto, calcularTotalFinal } from "./calculos.js";
 import { iniciarCabecalho, atualizarContagem } from "./comum.js";
 
 const mensagem = document.querySelector("#mensagem-checkout");
@@ -26,7 +26,7 @@ function exibirPerfil() {
 
 function atualizarTotal() {
     try {
-        total.textContent = mostrarValor(calcularTotal(lerCarrinho()));
+        total.textContent = mostrarValor(calcularTotalFinal(lerCarrinho()));
     } catch (erro) {
         mensagem.textContent = erro;
         total.textContent = "Total indisponível.";
@@ -73,3 +73,19 @@ document.querySelector("#concluir-pedido").addEventListener("click", concluirPed
 iniciarCabecalho();
 exibirPerfil();
 atualizarTotal();
+
+function mostrarDesconto() {
+    try {
+        const produtos = calcularTotal(lerCarrinho());
+        const desconto = calcularDesconto(produtos);
+        if (desconto > 0) {
+            document.querySelector("#desconto").textContent = "Produtos: " + mostrarValor(produtos) + " | Desconto de 10%: " + mostrarValor(desconto) + " | Sem frete.";
+        } else {
+            document.querySelector("#desconto").textContent = "Sem frete. Compras a partir de R$ 50,00 ganham 10% de desconto.";
+        }
+    } catch (erro) {
+        mensagem.textContent = erro;
+    }
+}
+
+mostrarDesconto();

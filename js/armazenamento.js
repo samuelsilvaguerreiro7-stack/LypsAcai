@@ -1,5 +1,5 @@
 import { produtos, adicionais, descreverAdicionais } from "./dados.js";
-import { calcularTotal } from "./calculos.js";
+import { calcularTotalFinal } from "./calculos.js";
 
 const chave = "lyps-carrinho";
 
@@ -175,7 +175,7 @@ function registrarPedido(perfil, itens, forma, recebimento) {
         forma: forma,
         recebimento: recebimento,
         itens: resumo,
-        total: calcularTotal(itens)
+        total: calcularTotalFinal(itens)
     };
     pedidos.push(pedido);
     try {
